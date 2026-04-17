@@ -1,73 +1,147 @@
-# React + TypeScript + Vite
+#  Tax Loss Harvesting Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+##  Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This application allows users to:
 
-## React Compiler
+* View **pre-harvest vs post-harvest capital gains**
+* Select holdings to simulate **tax loss harvesting**
+* Analyze **short-term (STCG)** and **long-term (LTCG)** gains/losses
+* Understand **tax impact in real-time**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+##  Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+###  Capital Gains Analysis
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* Separate tracking of **STCG** and **LTCG**
+* Real-time calculation of:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+  * Profits
+  * Losses
+  * Net capital gains
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+###  Harvest Simulation
+
+* Select/deselect holdings
+* Instantly updates:
+
+  * Effective gains
+  * Tax savings
+
+###  Harvest Impact Breakdown
+
+* Profit Added
+* Loss Harvested
+* Net Impact visualization
+
+###  Smart UI Highlights
+
+* Clean dark fintech UI
+* Color-coded:
+
+  * 🟢 Profit
+  * 🔴 Loss
+* Interactive data table
+* Tooltip for exact values
+
+---
+
+## 🛠️ Tech Stack
+
+* **Frontend:** React + TypeScript
+* **State Management:** Zustand
+* **Styling:** Custom CSS (Dark Design System)
+* **Build Tool:** Vite
+
+---
+
+## 📂 Project Structure
+
+```
+src/
+│
+├── components/
+│   ├── cards/
+│   ├── table/
+│   └── common/
+├── pages/
+│   ├── Home.tsx
+├── utils/
+│   ├── calculations.ts
+│
+├── store/
+│   └── useHarvestStore.ts
+│
+├── utils/
+│   └── calculations.ts
+│
+├── services/
+│   └── api.ts
+│
+└── types/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## ⚙️ Installation & Setup
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/riteshjha61253/Project_Koin.git
+cd tax-harvesting-app
 ```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Run locally
+
+```bash
+npm run dev
+```
+
+---
+
+## 📈 How It Works
+
+1. **Pre-Harvest State**
+
+   * Displays existing capital gains (STCG + LTCG)
+
+2. **User Selects Holdings**
+
+   * Choose assets to simulate selling
+
+3. **Post-Harvest Update**
+
+   * Gains/losses are recalculated dynamically
+
+4. **Tax Impact**
+
+   * Shows reduction or increase in taxable gains
+
+---
+
+##  Key Concepts Used
+
+* Tax Loss Harvesting
+* Capital Gains Calculation
+* Real-time UI updates
+
+---
+
+
+
+---
+
+## 👨‍💻 Author
+
+**Ritesh Jha**
