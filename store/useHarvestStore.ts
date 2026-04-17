@@ -1,13 +1,14 @@
-import { create } from "zustand";
-import type { Holding, CapitalGains, CapitalGainsResponse } from "../types";
 
+import type { Holding, CapitalGains, CapitalGainsResponse } from "../src/types/index";
+import { create } from "zustand";
 interface HarvestState {
-  holdings: Holding[];
+  
   capitalGains: CapitalGains | null;
   selected: Record<string, boolean>;
   loadingHoldings: boolean;
   loadingGains: boolean;
   showAll: boolean;
+  holdings: Holding[];
 
   setHoldings: (data: Holding[]) => void;
   setCapitalGains: (data: CapitalGainsResponse) => void;
